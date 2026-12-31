@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="綠度母百萬" />
+  <meta name="theme-color" content="#081c15" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>綠度母心咒・百萬修持</title>
+  <style>
+    :root {
+      --bg: #071913;
+      --bg-card: #0e2920;
+      --bg-card-2: #133529;
+      --border: rgba(212, 175, 55, 0.24);
+      --gold: #e5c158;
+      --gold-soft: #f5df98;
+      --emerald: #2d9d78;
+      --emerald-bright: #3fc597;
+      --text: #eef6f2;
+      --muted: #8fb3a4;
+      --danger: #e06c75;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    body.dim-mode {
+      --bg: #020705;
+      --bg-card: #07120e;
+      --bg-card-2: #0a1914;
+      --border: rgba(212, 175, 55, 0.14);
+      --gold: #a88c38;
+      --gold-soft: #bfa65a;
+      --emerald: #1c6b50;
+      --emerald-bright: #258765;
+      --text: #9eb3aa;
+      --muted: #587066;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      overscroll-behavior: none;
+      min-height: 100%;
+    }
+
+    body {
+      padding-top: calc(var(--safe-top) + 6px);
+      padding-bottom: calc(74px + var(--safe-bottom));
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 14px 16px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.5px;
+    }
+
+    .lunar-badge {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .auspicious-tag {
+      background: rgba(229, 193, 88, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .icon-btn.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(229, 193, 88, 0.12);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
+      text-align: center;
+      padding: 16px 16px 14px;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .hero-remaining {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      margin: 4px 0 8px;
+      text-shadow: 0 2px 14px rgba(229, 193, 88, 0.2);
+    }
+
+    .progress-track {
+      height: 9px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tara Image & Mantra collapsible */
+    .tara-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mantra-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .tara-drawer {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .tara-drawer.open {
+      display: block;
+    }
+
+    .tara-img-wrap {
+      width: 100%;
+      max-height: 240px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tara-img-wrap img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .ritual-note {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      text-align: left;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Main Blind-Tap Zone */
+    .tap-zone {
+      position: relative;
+      width: 100%;
+      min-height: 215px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(45, 157, 120, 0.34), rgba(14, 41, 32, 0.96) 72%);
+      border: 1.5px solid rgba(229, 193, 88, 0.38);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 36px rgba(45, 157, 120, 0.14), 0 10px 26px rgba(0, 0, 0, 0.32);
+      transition: transform 0.06s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tap-zone:active {
+      transform: scale(0.985);
+      border-color: var(--gold);
+    }
+
+    .tap-zone.mala-flash {
+      animation: malaGlow 0.9s ease;
+    }
+
+    @keyframes malaGlow {
+      0% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.75); }
+      50% { box-shadow: 0 0 0 18px rgba(229, 193, 88, 0); border-color: #ffe285; }
+      100% { box-shadow: inset 0 0 36px rgba(45, 157, 120, 0.14), 0 10px 26px rgba(0, 0, 0, 0.32); }
+    }
+
+    .tap-hint {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .tap-session-num {
+      font-size: 54px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    body.dim-mode .tap-session-num { color: var(--text); }
+
+    .tap-mala-pill {
+      margin-top: 4px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quick Buttons */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: center;
+      transition: background 0.12s ease, transform 0.06s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-gold {
+      background: rgba(229, 193, 88, 0.15);
+      border-color: rgba(229, 193, 88, 0.5);
+      color: var(--gold-soft);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #1f7a5c, #2d9d78);
+      border-color: rgba(63, 197, 151, 0.5);
+      color: #ffffff;
+    }
+
+    .btn-muted {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: rgba(224, 108, 117, 0.12);
+      border-color: rgba(224, 108, 117, 0.45);
+      color: var(--danger);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+
+    /* Stats & Milestones */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box .label { font-size: 11px; color: var(--muted); }
+    .stat-box .val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lotus-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+
+    .lotus-item {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      opacity: 0.35;
+      filter: grayscale(1);
+    }
+
+    .lotus-item span {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .lotus-item.lit {
+      opacity: 1;
+      filter: none;
+      background: rgba(229, 193, 88, 0.16);
+      border-color: rgba(229, 193, 88, 0.55);
+      box-shadow: 0 0 10px rgba(229, 193, 88, 0.22);
+    }
+
+    .lotus-item.lit span { color: var(--gold-soft); }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-nav-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      min-height: 44px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid transparent;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--gold); }
+    .cal-day.has-log { background: rgba(45, 157, 120, 0.26); }
+    .cal-day.goal-met {
+      background: rgba(45, 157, 120, 0.52);
+      border-color: rgba(63, 197, 151, 0.65);
+    }
+    .cal-day .cnt {
+      font-size: 9.5px;
+      color: var(--gold-soft);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .field textarea { resize: vertical; line-height: 1.6; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 25, 19, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--gold); font-weight: 700; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    .dedication-box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      line-height: 1.9;
+      text-align: center;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(20, 58, 44, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-title">🪷 綠度母心咒・百萬修持</div>
+        <div class="lunar-badge" id="lunarBadge">載入日期中...</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnSound" title="音效開關">🔔</button>
+        <button class="icon-btn" id="btnWake" title="螢幕恆亮">☀️</button>
+        <button class="icon-btn" id="btnDim" title="夜間極暗">🌙</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Practice -->
+    <section class="view active" id="view-practice">
+      <div class="card hero-card">
+        <div class="hero-label">距離圓滿尚餘（遍）</div>
+        <div class="hero-remaining" id="remainingNum">1,000,000</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="hero-meta">
+          <div>已修持<strong id="completedNum">0</strong></div>
+          <div>完成進度<strong id="percentNum">0.00%</strong></div>
+          <div>預估圓滿日<strong id="etaDate">待累積</strong></div>
+        </div>
+      </div>
+
+      <!-- Tara Image & Mantra -->
+      <div class="card">
+        <div class="tara-bar" id="taraToggle">
+          <span class="mantra-text">嗡 達咧 都達咧 都咧 梭哈</span>
+          <span style="font-size:12px; color:var(--muted);" id="taraToggleLabel">展開法相 ▼</span>
+        </div>
+        <div class="tara-drawer" id="taraDrawer">
+          <div class="tara-img-wrap" id="taraImgWrap"></div>
+          <div class="ritual-note">
+            <strong>【簡短前行】</strong>諸佛正法賢聖三寶尊，從今直至菩提永皈依；我以所修施等諸資糧，為利有情故願大覺成。（三遍）<br />
+            <strong>【綠度母心咒】</strong>Oṃ Tāre Tuttāre Ture Svāhā（嗡 達咧 都達咧 都咧 梭哈）
+          </div>
+        </div>
+      </div>
+
+      <!-- Blind-Tap Counting Pad -->
+      <div class="tap-zone" id="tapZone" role="button" aria-label="點擊計數加一">
+        <div class="tap-hint">點擊此區計數（+1）｜滿 108 遍自動引磬提示</div>
+        <div class="tap-session-num" id="sessionNum">0</div>
+        <div class="tap-mala-pill" id="malaPill">今日已修 0 遍 ｜ 本串 0 / 108</div>
+      </div>
+
+      <!-- Quick Add Buttons -->
+      <div class="quick-grid">
+        <button class="btn btn-muted" id="btnMinus1">-1</button>
+        <button class="btn btn-gold" id="btnAdd108">+108</button>
+        <button class="btn btn-gold" id="btnAdd1000">+1000</button>
+        <button class="btn" id="btnCustomAdd">自訂補登</button>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-muted" id="btnUndo">↩ 復原上筆</button>
+        <button class="btn btn-emerald" id="btnDedicate">🙏 收功・迴向</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Progress & Calendar -->
+    <section class="view" id="view-progress">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="label">連續不斷課</div>
+          <div class="val" id="statStreak">0 天</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">今日定課</div>
+          <div class="val" id="statTodayGoal">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">近30日日均</div>
+          <div class="val" id="statAvg">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🪷 二十一度母・蓮花里程碑</span>
+          <span style="font-size:12px; color:var(--muted);" id="lotusCountLabel">0 / 21 朵</span>
+        </div>
+        <div class="lotus-grid" id="lotusGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="cal-header">
+          <button class="cal-nav-btn" id="calPrev">◀</button>
+          <strong id="calTitle" style="color:var(--gold-soft);"></strong>
+          <button class="cal-nav-btn" id="calNext">▶</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px; text-align:center;">
+          點選任意日期可檢視或補改當日遍數與修持心得
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Settings & Backup -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <div class="section-title">⚙️ 修持目標設定</div>
+        <div class="field">
+          <label>總目標遍數（預設 1,000,000）</label>
+          <input type="number" id="inputGoal" min="108" step="1000" />
+        </div>
+        <div class="field">
+          <label>先前已修基礎遍數（若之前已唸過可填此欄直接納入倒扣）</label>
+          <input type="number" id="inputBase" min="0" step="108" />
+        </div>
+        <div class="field">
+          <label>每日定課目標（例如 108 或 1080）</label>
+          <input type="number" id="inputDailyGoal" min="1" step="108" />
+        </div>
+        <button class="btn btn-emerald" style="width:100%;" id="btnSaveGoals">儲存目標設定</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">🖼️ 自訂綠度母法相與迴向文</div>
+        <div class="field">
+          <label>從手機相簿選擇綠度母法相（會自動壓縮並離線存於本機）</label>
+          <input type="file" id="inputTaraPhoto" accept="image/*" style="color:var(--muted); font-size:13px;" />
+        </div>
+        <button class="btn btn-muted" style="width:100%; margin-bottom:14px;" id="btnClearPhoto">恢復預設蓮花圖示</button>
+
+        <div class="field">
+          <label>個人專屬迴向文（可加上欲迴向之親友與願望）</label>
+          <textarea id="inputDedication" rows="4"></textarea>
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="btnSaveDedication">儲存迴向文</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">💾 資料備份與還原（長期修持必備）</div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px; line-height:1.6;">
+          建議每隔一段時間匯出備份檔，存進 iPhone「檔案（iCloud 雲碟）」或傳給自己留存。換新手機時只要匯入該檔案即可無痛接續倒扣進度。
+        </p>
+        <div class="modal-actions" style="margin-top:0;">
+          <button class="btn btn-gold" id="btnExport">⬇️ 匯出備份 (.json)</button>
+          <button class="btn" id="btnImportTrigger">⬆️ 匯入還原</button>
+        </div>
+        <input type="file" id="inputImportFile" accept=".json,application/json" style="display:none;" />
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="practice">
+      <span class="ico">📿</span><span>修持</span>
+    </button>
+    <button class="nav-btn" data-tab="progress">
+      <span class="ico">🪷</span><span>進度與月曆</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <span class="ico">⚙️</span><span>設定與備份</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Custom Add -->
+  <div class="modal-backdrop" id="modalCustom">
+    <div class="modal-card">
+      <div class="modal-title">補登／自訂修持遍數</div>
+      <div class="field">
+        <label>輸入本次要增加的遍數（輸入負數可扣除誤記）</label>
+        <input type="number" id="customCountInput" placeholder="例如：324 或 2160" />
+      </div>
+      <div class="quick-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <button class="btn btn-gold" data-quick="324">+324 (3串)</button>
+        <button class="btn btn-gold" data-quick="540">+540 (5串)</button>
+        <button class="btn btn-gold" data-quick="1080">+1080 (10串)</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="closeCustom">取消</button>
+        <button class="btn btn-emerald" id="confirmCustom">確認加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Dedication -->
+  <div class="modal-backdrop" id="modalDedicate">
+    <div class="modal-card">
+      <div class="modal-title">🙏 圓滿收功・功德迴向</div>
+      <div style="text-align:center; font-size:13px; color:var(--gold); margin-bottom:10px;" id="dedicateSummary"></div>
+      <div class="dedication-box" id="dedicateTextDisplay"></div>
+      <div class="field">
+        <label>今日修持心得或特別迴向對象（選填）</label>
+        <textarea id="todayNoteInput" rows="2" placeholder="例如：迴向父母身體健康、內心平靜..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="closeDedicate">繼續修持</button>
+        <button class="btn btn-emerald" id="confirmDedicate">迴向圓滿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Calendar Day -->
+  <div class="modal-backdrop" id="modalDayEdit">
+    <div class="modal-card">
+      <div class="modal-title" id="dayEditTitle">編輯日期紀錄</div>
+      <div class="field">
+        <label>當日修持總遍數</label>
+        <input type="number" id="dayEditCount" min="0" />
+      </div>
+      <div class="field">
+        <label>當日心得／迴向備註</label>
+        <textarea id="dayEditNote" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="closeDayEdit">取消</button>
+        <button class="btn btn-emerald" id="saveDayEdit">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'green_tara_pwa_v1';
+    const DEFAULT_DEDICATION =
+      '願以此功德，莊嚴佛淨土。\n上報四重恩，下濟三途苦。\n若有見聞者，悉發菩提心。\n盡此一報身，同生極樂國。';
+
+    const DEFAULT_LOTUS_SVG = `
+      <svg viewBox="0 0 180 140" width="160" height="124" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gGlow" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#e5c158" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#0e2920" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="90" cy="76" r="64" fill="url(#gGlow)"/>
+        <path d="M90 22 C104 48, 108 74, 90 102 C72 74, 76 48, 90 22 Z" fill="#3fc597" stroke="#e5c158" stroke-width="1.5"/>
+        <path d="M90 102 C64 82, 54 58, 56 36 C74 48, 84 72, 90 102 Z" fill="#2d9d78" stroke="#e5c158" stroke-width="1.4"/>
+        <path d="M90 102 C116 82, 126 58, 124 36 C106 48, 96 72, 90 102 Z" fill="#2d9d78" stroke="#e5c158" stroke-width="1.4"/>
+        <path d="M90 104 C54 96, 32 76, 26 56 C52 58, 74 78, 90 104 Z" fill="#1e7558" stroke="#e5c158" stroke-width="1.2"/>
+        <path d="M90 104 C126 96, 148 76, 154 56 C128 58, 106 78, 90 104 Z" fill="#1e7558" stroke="#e5c158" stroke-width="1.2"/>
+        <ellipse cx="90" cy="110" rx="46" ry="9" fill="rgba(229,193,88,0.22)" stroke="#e5c158" stroke-width="1.2"/>
+        <text x="90" y="132" text-anchor="middle" fill="#f5df98" font-size="11" letter-spacing="2">可於設定換上綠度母法相</text>
+      </svg>`;
+
+    let state = loadState();
+    let sessionCount = 0;
+    let wakeLock = null;
+    let audioCtx = null;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let editingDateKey = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            goal: Number(parsed.goal) || 1000000,
+            baseCount: Number(parsed.baseCount) || 0,
+            dailyGoal: Number(parsed.dailyGoal) || 1080,
+            logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
+            undoStack: Array.isArray(parsed.undoStack) ? parsed.undoStack : [],
+            dedication: typeof parsed.dedication === 'string' ? parsed.dedication : DEFAULT_DEDICATION,
+            soundEnabled: parsed.soundEnabled !== false,
+            dimMode: Boolean(parsed.dimMode),
+            taraImage: parsed.taraImage || null,
+          };
+        }
+      } catch (e) {}
+      return {
+        goal: 1000000,
+        baseCount: 0,
+        dailyGoal: 1080,
+        logs: {},
+        undoStack: [],
+        dedication: DEFAULT_DEDICATION,
+        soundEnabled: true,
+        dimMode: false,
+        taraImage: null,
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('儲存空間不足，請換用較小圖片或先匯出備份');
+      }
+    }
+
+    function getTodayKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTotalCompleted() {
+      let sum = Number(state.baseCount) || 0;
+      for (const k in state.logs) {
+        sum += Number(state.logs[k]?.count) || 0;
+      }
+      return Math.max(0, sum);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* Web Audio API: gentle bead click & 108 bell chime (100% offline) */
+    function ensureAudio() {
+      if (!state.soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playBeadClick() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    function playMalaChime() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [528, 1056, 1584].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        const amp = idx === 0 ? 0.18 : idx === 1 ? 0.07 : 0.03;
+        gain.gain.setValueAtTime(amp, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.2 - idx * 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 2.3);
+      });
+    }
+
+    function updateLunarBadge() {
+      const el = document.getElementById('lunarBadge');
+      const now = new Date();
+      const solar = `${now.getMonth() + 1}/${now.getDate()}`;
+      try {
+        const fmt = new Intl.DateTimeFormat('zh-TW-u-ca-chinese', { month: 'long', day: 'numeric' });
+        const parts = fmt.formatToParts(now);
+        const mPart = parts.find((p) => p.type === 'month')?.value || '';
+        const dPart = parts.find((p) => p.type === 'day')?.value || '';
+        const dayNum = parseInt(dPart.replace(/\D/g, ''), 10);
+        const lunarLabel = dayNum ? `農曆 ${mPart}${dayNum}日` : `農曆 ${mPart}${dPart}`;
+
+        let tag = '';
+        if (dayNum === 8) tag = '✨ 度母殊勝日';
+        else if (dayNum === 15) tag = '🌕 望日殊勝';
+        else if (dayNum === 1) tag = '🌑 朔日吉祥';
+        else if ([14, 18, 23, 24, 28, 29, 30].includes(dayNum)) tag = '🙏 十齋日';
+
+        el.innerHTML = `<span>${solar} · ${lunarLabel}</span>${tag ? `<span class="auspicious-tag">${tag}</span>` : ''}`;
+      } catch (e) {
+        el.textContent = `今日 ${solar}`;
+      }
+    }
+
+    function addCount(delta, isTap = false) {
+      if (!Number.isFinite(delta) || delta === 0) return;
+      const todayKey = getTodayKey();
+      if (!state.logs[todayKey]) state.logs[todayKey] = { count: 0, note: '' };
+
+      const prevCount = Number(state.logs[todayKey].count) || 0;
+      const nextCount = Math.max(0, prevCount + delta);
+      const actualDelta = nextCount - prevCount;
+      if (actualDelta === 0) return;
+
+      state.logs[todayKey].count = nextCount;
+      state.undoStack.push({ date: todayKey, delta: actualDelta });
+      if (state.undoStack.length > 30) state.undoStack.shift();
+
+      sessionCount = Math.max(0, sessionCount + actualDelta);
+      saveState();
+      renderAll();
+
+      if (isTap && actualDelta > 0) {
+        if (sessionCount > 0 && sessionCount % 108 === 0) {
+          playMalaChime();
+          const tz = document.getElementById('tapZone');
+          tz.classList.remove('mala-flash');
+          void tz.offsetWidth;
+          tz.classList.add('mala-flash');
+          if (navigator.vibrate) navigator.vibrate([80, 60, 120]);
+          showToast(`🪷 圓滿第 ${sessionCount / 108} 串（108 遍）！`);
+        } else {
+          playBeadClick();
+        }
+      } else if (actualDelta >= 108) {
+        playMalaChime();
+        showToast(`已記錄 +${actualDelta.toLocaleString()} 遍`);
+      }
+    }
+
+    function calcStats() {
+      const today = new Date();
+      const todayKey = getTodayKey(today);
+      const todayCount = Number(state.logs[todayKey]?.count) || 0;
+
+      // Streak calculation
+      let streak = 0;
+      const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (!state.logs[getTodayKey(cursor)]?.count) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (state.logs[getTodayKey(cursor)]?.count > 0) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      // Average over last 30 days (from first log date up to 30 days)
+      const activeDates = Object.keys(state.logs)
+        .filter((k) => Number(state.logs[k]?.count) > 0)
+        .sort();
+
+      let avg30 = 0;
+      if (activeDates.length > 0) {
+        const thirtyAgo = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29);
+        const firstDate = new Date(activeDates[0] + 'T00:00:00');
+        const startDate = firstDate > thirtyAgo ? firstDate : thirtyAgo;
+        const spanDays = Math.max(1, Math.round((today - startDate) / 86400000) + 1);
+
+        let sum30 = 0;
+        const startKey = getTodayKey(startDate);
+        for (const k of activeDates) {
+          if (k >= startKey && k <= todayKey) {
+            sum30 += Number(state.logs[k].count) || 0;
+          }
+        }
+        avg30 = Math.round(sum30 / spanDays);
+      }
+
+      return { todayCount, streak, avg30 };
+    }
+
+    function renderPractice() {
+      const completed = getTotalCompleted();
+      const remaining = Math.max(0, state.goal - completed);
+      const pct = state.goal > 0 ? Math.min(100, (completed / state.goal) * 100) : 0;
+      const { todayCount, avg30 } = calcStats();
+
+      document.getElementById('remainingNum').textContent = remaining.toLocaleString();
+      document.getElementById('completedNum').textContent = completed.toLocaleString();
+      document.getElementById('percentNum').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      const etaEl = document.getElementById('etaDate');
+      if (remaining === 0) {
+        etaEl.textContent = '🎉 已圓滿！';
+      } else if (avg30 > 0) {
+        const daysLeft = Math.ceil(remaining / avg30);
+        const eta = new Date();
+        eta.setDate(eta.getDate() + daysLeft);
+        etaEl.textContent = `${eta.getFullYear()}/${eta.getMonth() + 1}/${eta.getDate()}`;
+      } else {
+        etaEl.textContent = '開始修持後估算';
+      }
+
+      document.getElementById('sessionNum').textContent = sessionCount.toLocaleString();
+      const inMala = sessionCount % 108;
+      document.getElementById('malaPill').textContent =
+        `今日已修 ${todayCount.toLocaleString()} 遍 ｜ 本串 ${inMala} / 108`;
+
+      // Tara image
+      const wrap = document.getElementById('taraImgWrap');
+      if (state.taraImage) {
+        wrap.innerHTML = `<img src="${state.taraImage}" alt="綠度母法相" />`;
+      } else {
+        wrap.innerHTML = DEFAULT_LOTUS_SVG;
+      }
+
+      // Header toggles
+      document.getElementById('btnSound').classList.toggle('active', state.soundEnabled);
+      document.getElementById('btnSound').textContent = state.soundEnabled ? '🔔' : '🔕';
+      document.getElementById('btnDim').classList.toggle('active', state.dimMode);
+      document.body.classList.toggle('dim-mode', state.dimMode);
+      document.getElementById('btnWake').classList.toggle('active', Boolean(wakeLock));
+    }
+
+    function renderProgress() {
+      const completed = getTotalCompleted();
+      const { todayCount, streak, avg30 } = calcStats();
+      const todayPct = state.dailyGoal > 0 ? Math.round((todayCount / state.dailyGoal) * 100) : 0;
+
+      document.getElementById('statStreak').textContent = `${streak} 天`;
+      document.getElementById('statTodayGoal').textContent = `${todayPct}%`;
+      document.getElementById('statAvg').textContent = avg30.toLocaleString();
+
+      // 21 Tara Lotuses
+      const grid = document.getElementById('lotusGrid');
+      grid.innerHTML = '';
+      let litCount = 0;
+      for (let i = 1; i <= 21; i++) {
+        const threshold = Math.round((state.goal * i) / 21);
+        const lit = completed >= threshold;
+        if (lit) litCount++;
+        const cell = document.createElement('div');
+        cell.className = `lotus-item${lit ? ' lit' : ''}`;
+        cell.title = `第 ${i} 朵蓮花：達 ${threshold.toLocaleString()} 遍點亮`;
+        cell.innerHTML = `🪷<span>${Math.round(threshold / 10000)}萬</span>`;
+        grid.appendChild(cell);
+      }
+      document.getElementById('lotusCountLabel').textContent = `${litCount} / 21 朵`;
+
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calTitle').textContent = `${calYear} 年 ${calMonth + 1} 月`;
+      const container = document.getElementById('calDays');
+      container.innerHTML = '';
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayKey = getTodayKey();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        container.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const log = state.logs[key];
+        const cnt = Number(log?.count) || 0;
+
+        const el = document.createElement('div');
+        el.className = 'cal-day';
+        if (key === todayKey) el.classList.add('today');
+        if (cnt >= state.dailyGoal) el.classList.add('goal-met');
+        else if (cnt > 0) el.classList.add('has-log');
+
+        el.innerHTML = `<div>${d}</div>${cnt > 0 ? `<div class="cnt">${cnt >= 10000 ? (cnt / 10000).toFixed(1) + '萬' : cnt}</div>` : ''}`;
+        el.addEventListener('click', () => openDayEditModal(key));
+        container.appendChild(el);
+      }
+    }
+
+    function renderSettings() {
+      document.getElementById('inputGoal').value = state.goal;
+      document.getElementById('inputBase').value = state.baseCount;
+      document.getElementById('inputDailyGoal').value = state.dailyGoal;
+      document.getElementById('inputDedication').value = state.dedication;
+    }
+
+    function renderAll() {
+      renderPractice();
+      renderProgress();
+      renderSettings();
+    }
+
+    /* Modals */
+    function openDayEditModal(dateKey) {
+      editingDateKey = dateKey;
+      const log = state.logs[dateKey] || { count: 0, note: '' };
+      document.getElementById('dayEditTitle').textContent = `📅 ${dateKey} 修持紀錄`;
+      document.getElementById('dayEditCount').value = log.count || 0;
+      document.getElementById('dayEditNote').value = log.note || '';
+      document.getElementById('modalDayEdit').classList.add('open');
+    }
+
+    /* Wake Lock */
+    async function toggleWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        showToast('此瀏覽器版本不支援螢幕恆亮');
+        return;
+      }
+      if (wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+        showToast('已關閉螢幕恆亮');
+      } else {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            renderPractice();
+          });
+          showToast('已開啟螢幕恆亮（修持不休眠）');
+        } catch (e) {
+          showToast('無法開啟螢幕恆亮');
+        }
+      }
+      renderPractice();
+    }
+
+    /* Events */
+    document.getElementById('tapZone').addEventListener('click', () => addCount(1, true));
+    document.getElementById('btnMinus1').addEventListener('click', () => addCount(-1));
+    document.getElementById('btnAdd108').addEventListener('click', () => addCount(108));
+    document.getElementById('btnAdd1000').addEventListener('click', () => addCount(1000));
+
+    document.getElementById('btnUndo').addEventListener('click', () => {
+      const last = state.undoStack.pop();
+      if (!last) {
+        showToast('目前沒有可復原的紀錄');
+        return;
+      }
+      if (state.logs[last.date]) {
+        state.logs[last.date].count = Math.max(0, (state.logs[last.date].count || 0) - last.delta);
+      }
+      sessionCount = Math.max(0, sessionCount - last.delta);
+      saveState();
+      renderAll();
+      showToast(`已復原 ${last.delta > 0 ? '+' : ''}${last.delta} 遍`);
+    });
+
+    document.getElementById('taraToggle').addEventListener('click', () => {
+      const drawer = document.getElementById('taraDrawer');
+      const isOpen = drawer.classList.toggle('open');
+      document.getElementById('taraToggleLabel').textContent = isOpen ? '收合法相 ▲' : '展開法相 ▼';
+    });
+
+    document.getElementById('btnSound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderPractice();
+      if (state.soundEnabled) playBeadClick();
+      showToast(state.soundEnabled ? '已開啟提示音效' : '已靜音');
+    });
+
+    document.getElementById('btnDim').addEventListener('click', () => {
+      state.dimMode = !state.dimMode;
+      saveState();
+      renderPractice();
+    });
+
+    document.getElementById('btnWake').addEventListener('click', toggleWakeLock);
+
+    /* Custom Add Modal */
+    document.getElementById('btnCustomAdd').addEventListener('click', () => {
+      document.getElementById('customCountInput').value = '';
+      document.getElementById('modalCustom').classList.add('open');
+    });
+    document.getElementById('closeCustom').addEventListener('click', () => {
+      document.getElementById('modalCustom').classList.remove('open');
+    });
+    document.querySelectorAll('[data-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('customCountInput').value = btn.dataset.quick;
+      });
+    });
+    document.getElementById('confirmCustom').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('customCountInput').value, 10);
+      if (!val) return;
+      addCount(val);
+      document.getElementById('modalCustom').classList.remove('open');
+    });
+
+    /* Dedication Modal */
+    document.getElementById('btnDedicate').addEventListener('click', () => {
+      const todayKey = getTodayKey();
+      const todayCount = Number(state.logs[todayKey]?.count) || 0;
+      document.getElementById('dedicateSummary').textContent =
+        `本次共持咒 ${sessionCount.toLocaleString()} 遍 ｜ 今日累計 ${todayCount.toLocaleString()} 遍`;
+      document.getElementById('dedicateTextDisplay').textContent = state.dedication;
+      document.getElementById('todayNoteInput').value = state.logs[todayKey]?.note || '';
+      document.getElementById('modalDedicate').classList.add('open');
+    });
+    document.getElementById('closeDedicate').addEventListener('click', () => {
+      document.getElementById('modalDedicate').classList.remove('open');
+    });
+    document.getElementById('confirmDedicate').addEventListener('click', () => {
+      const todayKey = getTodayKey();
+      if (!state.logs[todayKey]) state.logs[todayKey] = { count: 0, note: '' };
+      state.logs[todayKey].note = document.getElementById('todayNoteInput').value.trim();
+      sessionCount = 0;
+      saveState();
+      renderAll();
+      playMalaChime();
+      document.getElementById('modalDedicate').classList.remove('open');
+      showToast('功德圓滿，隨喜讚歎 🙏');
+    });
+
+    /* Day Edit Modal */
+    document.getElementById('closeDayEdit').addEventListener('click', () => {
+      document.getElementById('modalDayEdit').classList.remove('open');
+    });
+    document.getElementById('saveDayEdit').addEventListener('click', () => {
+      if (!editingDateKey) return;
+      const cnt = Math.max(0, parseInt(document.getElementById('dayEditCount').value, 10) || 0);
+      const note = document.getElementById('dayEditNote').value.trim();
+      state.logs[editingDateKey] = { count: cnt, note };
+      saveState();
+      renderAll();
+      document.getElementById('modalDayEdit').classList.remove('open');
+      showToast('已更新該日紀錄');
+    });
+
+    /* Calendar navigation */
+    document.getElementById('calPrev').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    document.getElementById('calNext').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+
+    /* Bottom Navigation */
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${tab}`));
+        if (tab === 'progress') renderProgress();
+      });
+    });
+
+    /* Settings Actions */
+    document.getElementById('btnSaveGoals').addEventListener('click', () => {
+      const g = Math.max(108, parseInt(document.getElementById('inputGoal').value, 10) || 1000000);
+      const b = Math.max(0, parseInt(document.getElementById('inputBase').value, 10) || 0);
+      const d = Math.max(1, parseInt(document.getElementById('inputDailyGoal').value, 10) || 1080);
+      state.goal = g;
+      state.baseCount = b;
+      state.dailyGoal = d;
+      saveState();
+      renderAll();
+      showToast('目標設定已儲存');
+    });
+
+    document.getElementById('btnSaveDedication').addEventListener('click', () => {
+      state.dedication = document.getElementById('inputDedication').value.trim() || DEFAULT_DEDICATION;
+      saveState();
+      showToast('迴向文已更新');
+    });
+
+    document.getElementById('inputTaraPhoto').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 760;
+          let w = img.width;
+          let h = img.height;
+          if (Math.max(w, h) > maxSide) {
+            const scale = maxSide / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.taraImage = canvas.toDataURL('image/jpeg', 0.78);
+          saveState();
+          renderPractice();
+          showToast('已更新綠度母法相 🪷');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnClearPhoto').addEventListener('click', () => {
+      state.taraImage = null;
+      saveState();
+      renderPractice();
+      showToast('已恢復預設圖示');
+    });
+
+    /* Backup Export & Import */
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const exportData = {
+        app: 'green-tara-pwa',
+        exportedAt: new Date().toISOString(),
+        data: { ...state, taraImage: null } // 排除大圖檔讓備份檔極輕量
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `綠度母修持備份_${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載備份檔，請存入 iCloud 檔案');
+    });
+
+    document.getElementById('btnImportTrigger').addEventListener('click', () => {
+      document.getElementById('inputImportFile').click();
+    });
+
+    document.getElementById('inputImportFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const incoming = parsed.data || parsed;
+          if (!incoming || typeof incoming.logs !== 'object') throw new Error('格式不符');
+          state = {
+            ...state,
+            goal: Number(incoming.goal) || 1000000,
+            baseCount: Number(incoming.baseCount) || 0,
+            dailyGoal: Number(incoming.dailyGoal) || 1080,
+            logs: incoming.logs,
+            dedication: incoming.dedication || state.dedication,
+          };
+          saveState();
+          renderAll();
+          showToast('備份還原成功！進度已接續 🙏');
+        } catch (err) {
+          showToast('匯入失敗：請確認選擇正確的備份 .json 檔');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    /* Register Service Worker for offline PWA */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updateLunarBadge();
+    renderAll();
+  </script>
+</body>
+</html>
