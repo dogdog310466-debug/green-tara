@@ -1,0 +1,19 @@
+{
+  "name": "綠度母心咒百萬修持",
+  "short_name": "綠度母百萬",
+  "description": "綠度母心咒 100 萬遍離線計數與倒扣修持工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081c15",
+  "theme_color": "#081c15",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
